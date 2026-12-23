@@ -1,0 +1,120 @@
+@font-face{font-family:"Google Sans";font-weight:400 700;src:url("google-sans.woff2") format("woff2");font-display:swap}
+:root{--sans:"Google Sans",Arial,sans-serif;--graphite:#202124;--hairline:#e3e5e8}
+html body,html body.at-home #shelf{--apple-bg:white;--apple-card:white;--apple-ink:var(--graphite);--archive-ink:var(--graphite);--archive-paper:white;--orange-paper:white;--line:var(--hairline);background:white;color:var(--graphite);font-family:var(--sans)}
+html body :is(button,input,textarea,select,label,small,h1,h2,h3,nav,.logo,.shelfLogo,.archiveTop,.archiveTimeline,.archiveCategory,.archiveCount,.archiveAction span,.spineTitle),html body #shelf :is(h1,h2,h3,strong,button,.archiveTitle){font-family:var(--sans)}
+html body.at-home #shelf:before{display:none}
+html body.at-home #shelf :is(.shelfHead,.shelfTitle,.archiveShelf,.archiveArrow,.coverSlot,.templateCard .starter>div,.localHelp,.shelfCreator,.shelfCopy),html body>header,html body :is(#rail,aside,main,section>nav,.bar,#strip,#desk,dialog,.printbox,.photoStage,.studioFooter,.frameTools){background:#fff;color:var(--graphite);border-color:var(--hairline)}
+html body.at-home #shelf .archiveShelf{border:0;border-radius:0}
+html body.at-home #shelf .archiveTitle{font-weight:650;letter-spacing:-.055em;color:var(--graphite);overflow-wrap:anywhere}
+html body.at-home #shelf .archiveTop,html body .archiveAction{width:96%}
+html body.at-home #shelf .archiveArrow{box-shadow:0 2px 6px #2021240c;border:1px solid #eddfda;color:#202124}
+html body.at-home #shelf :is(.archiveOpen,.editZine){display:inline-flex;align-items:center;gap:6px;background:white;color:#202124;border:1px solid #dadce0;border-radius:24px;padding:8px 16px;font-weight:550;font-size:13px}
+html body.at-home #shelf :is(.archiveOpen,.editZine,.archiveArrow):hover,html body #rail button:hover{background:#f1f3f4;color:#191a1c}
+.archiveAction{gap:10px}
+.archiveAction span{text-align:right;line-height:1.55;letter-spacing:.075em}
+.archiveAction button{flex:none}
+.editZine{margin-top:9px}
+.editZine svg{width:15px;height:15px}
+.listView .zineCard{display:flex;align-items:center;padding-right:38px}
+.listView .editZine{margin:0;flex:none}
+.listView .zineCard .resumeZine{padding-right:6px}
+html body:not(.at-home) #stage{background:radial-gradient(#dddfe2 .72px,transparent .86px) center/18px 18px,#fff}
+html body #rail button{color:#444746}
+html body #rail button.active,html body section>nav button.active{color:#b0370b;background:#fff0e9}
+html body #desk{border:0;box-shadow:none}
+html body dialog:has(#desk){border-radius:22px;background:white;box-shadow:0 18px 60px #20212420}
+dialog:has(#desk)::backdrop{background:#f8fafdde;backdrop-filter:blur(8px)}
+#bookname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.booktop button{flex:none}
+@media(max-width:600px){
+ .booktop{flex-wrap:wrap}
+ #bookname{flex-basis:100%}
+ .booktop .grow{display:none}
+ #editFromBook{margin-left:auto}
+ html body #desk #book{height:min(48svh,90vw)}
+ .archiveAction span{font-size:9px;max-width:145px}
+ .listView .resumeZine strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+}
+html body main>section,html body main footer,html body #shelf .shelfActions .outline{background:white;border-color:var(--hairline)}
+html body #shelf .shelfTitle h1 em{font-style:normal}
+html body.at-home #shelf .archiveInfo{max-width:62%}
+@media(max-width:480px){.archiveAction span{letter-spacing:.03em}.archiveInfo h2{font-size:26px}}
+html body,html body.at-home #shelf{
+ --silver:linear-gradient(180deg,#fbfcfe,#e3e6ea 64%,#d7dbe0);
+ --metal:#5f6873;--a:var(--metal);--orange:var(--metal);--orange-ink:#363c45;--orange-bright:#a1a9b4;--orange-line:#d6d9df;
+ --apple-muted:#606773;--apple-edge:#dfe2e7;--archive-ink:#202124
+}
+html body :is(input,select,textarea,progress),html body #seek,html body #shelf input{accent-color:#5f6873!important}
+html body :is(button,a,input,textarea,canvas):focus-visible{outline-color:#687381}
+html body :is(.primary,button.active,.launch),html body>header #actions :is(.primary,.launch),html body.at-home #shelf .shelfActions .primary,html body:has(#desk) .booktop button.active,html body #autoflip[aria-pressed=true],html body #rail button.active,html body section>nav button.active,html body #chips button.active,html body .toolTabs [aria-pressed=true],html body #templateFilter [aria-pressed=true]{
+ background:var(--silver);border-color:#c8cdd4;color:#20252d;box-shadow:inset 0 1px white,0 1px 2px #20212410
+}
+html body :is(button.primary,button.launch):hover,html body.at-home #shelf .shelfActions .primary:hover,html body>header #actions button:hover{background:#dde1e6;color:#181d24}
+html body #rail button.active svg,html body .readerOptions .hint,html body #strip .chosen,html body .frameGrip.rotate,html body #shelf .shelfLogo,html body #shelf .homeTabs button[aria-pressed=true]{color:#343941}
+html body #strip .chosen canvas,html body .freeFrame{outline-color:var(--metal)}
+html body #shelf :is(.archiveArrow,.shelfCreator,.outline),html body #add,html body #autoflip,html body>header #actions .outline,html body .frameGrip.rotate,html body .outline{background:white;border-color:#d8dce2;color:#343941}
+html body .frameGrip:before{border-color:#5d6672}
+html body .freeFrame.cropping .frameGrip:before,html body .freeFrame.turning .rotate{background:#586270;color:#fff}
+html body .logo b{background:linear-gradient(90deg,#919ba7,#cbd0d7 32%,#626c79 33%,#959da8 66%,#b9c0c9 67%,#737d89)}
+.archiveTimeline input::-webkit-slider-runnable-track{background:repeating-linear-gradient(90deg,#bfc5cd 0 1px,transparent 1px 14px);border-color:#bfc5cd}
+.archiveTimeline input::-moz-range-track{background:#bfc5cd}
+html body #shelf .bookSpine{--tab:#89939f}
+html body #shelf .bookSpine:after{font-family:var(--sans)}
+html body :is(.hint,.shelfCopy,.shelfActions,.archiveInfo,.archiveAction,.archiveTop,.archiveTimeline,.archiveCategory,.archiveCount,.spineTitle,.readerOptions,.booktop,.readcontrols,.bar,footer,.row,dialog,nav,aside,.btn,.logo,.homeTabs,.shelfHead,.localHelp,.moreZine,.shelfDescription,.shortcutIcon,.shelfTitle){font-family:var(--sans)}
+html body #shelf :is(.shelfTitle,.archiveInfo,.homeTabs,.shelfHead) :is(button,strong,h1,h2,small,span,em),html body #shelf .shelfLogo,html body #shelf .spineTitle{font-family:var(--sans)}
+html body.at-home #shelf .shelfActions .outline{border-color:#d8dce2}
+/* Foldout identity */
+html body,html body.at-home #shelf{
+ --ink:#17234a;--iris:#3645b8;--mist:#edf0ff;--a:var(--iris);--metal:var(--iris);
+ --graphite:var(--ink);--hairline:#dce1f0;--orange:var(--iris);--orange-ink:#2d3893;--orange-line:#c9d0f1;
+ --archive-ink:var(--ink);--font-display:var(--sans);color:var(--ink)
+}
+html body.at-home #shelf .shelfHead{height:auto;display:block;padding:0;background:#fffffff5}
+html body #shelf a.shelfLogo{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;color:var(--ink);font-family:var(--font-display);font-weight:680;letter-spacing:-.055em}
+html body .logo b{background:var(--iris)}
+html body #shelf .shelfFoot{display:flex;height:auto;padding:22px 0 32px;gap:24px;justify-content:space-between;align-items:center;background:white;color:#515f80}
+html body #shelf .shelfFoot .shelfLogo{font-size:21px}
+.shelfFoot .shelfLogo img{width:23px}
+html body.at-home #shelf .homeTabs button[aria-pressed=true],html body #shelf .shelfTitle h1 em,html body .archiveCategory,html body #rail button.active svg,html body #strip .chosen{color:var(--iris)}
+html body.at-home #shelf .homeTabs button[aria-pressed=true]:after{background:var(--iris)}
+html body.at-home #shelf .shelfTitle h1{font-weight:630;letter-spacing:-.055em}
+html body.at-home #shelf .archiveTitle{color:var(--ink);font-weight:620}
+html body.at-home #shelf section.archiveShelf{background:radial-gradient(ellipse at 50% 46%,#e6ebff 0%,#f4f6ff 46%,#fafbff 85%);border-block:1px solid #e6eafa;color:var(--ink)}
+html body #shelf .archiveBook .bookSpine{--tab:var(--spineInk);background:linear-gradient(90deg,#cdd3e0,#fff 16%,#f4f6fc 70%,#dde2f0);color:#1b274a}
+html body.at-home #shelf .archiveTop i{background:#167e74}
+html body.at-home #shelf :is(.archiveOpen,.editZine,.archiveArrow){color:var(--iris);background:white;border-color:#ccd2ef}
+html body :is(.primary,button.active),html body>header #actions .primary,html body.at-home #shelf .shelfActions .primary,html body:has(#desk) .booktop button.active,html body #autoflip[aria-pressed=true],html body #chips button.active,html body .toolTabs [aria-pressed=true],html body #templateFilter [aria-pressed=true],html body #shelf #editFromBook{
+ background:var(--iris);color:white;border-color:var(--iris);box-shadow:none
+}
+html body #rail button.active,html body section>nav button.active,html body>header #actions .launch,html body #shelf .shelfActions .primary:hover,html body #shelf .archiveArrow:hover,html body #shelf #autoflip:hover{background:var(--mist);color:var(--iris);border-color:#c6cef6;box-shadow:none}
+html body :is(input,select,textarea,progress),html body #seek,html body #shelf input{accent-color:var(--iris)!important}
+html body #stage{background-color:#f5f7ff}
+.archiveTimeline input::-webkit-slider-runnable-track{border-color:#b5bfeb;background:repeating-linear-gradient(90deg,#a5b0dc 0 1px,transparent 1px 14px)}
+/* The open spread occupies the original shelf stage. */
+html body.at-home #shelf .archiveShelf.isReading{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto;scroll-margin-top:64px}
+.isReading :is(.archiveTop,.archiveCaption,.archiveTimeline,.archiveAction){display:none}
+.isReading .archiveStage,.isReading #desk{grid-area:2/1}
+.isReading .archiveStage{pointer-events:none}
+.isReading .archiveScene{opacity:0;transform:scale(1.12);transition:opacity .28s,transform .43s}
+.isReading .archiveBook.selected{visibility:hidden}
+.shelfReader{display:contents}
+.isReading .booktop{grid-area:1/1;width:min(94%,1050px);margin:12px auto;gap:8px}
+.isReading #bookname{font-size:17px;letter-spacing:-.035em}
+html body #shelf .isReading #desk{position:relative;z-index:1;align-self:stretch;background:transparent;min-width:0;overflow:hidden}
+html body #shelf .isReading #desk #book{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom}
+.isReading .readcontrols{grid-area:3/1;justify-content:center;margin:4px auto}
+.isReading #position{font-variant-numeric:tabular-nums;min-width:92px;text-align:center}
+.isReading #seek{grid-area:4/1;width:min(72%,550px);margin:8px auto}
+.isReading .readerOptions{grid-area:5/1;width:min(94%,1050px);margin:4px auto 14px}
+.isReading .shelfReturn{color:var(--iris);margin-right:10px}
+.isReading button{min-height:36px}
+@media(max-width:600px){
+ .isReading .booktop{flex-wrap:nowrap;gap:3px}
+ .isReading #bookname{flex:1;font-size:15px}
+ .isReading .booktop button{padding:6px 8px;font-size:12px}
+ .isReading .shelfReturn{margin-right:2px}
+ .isReading .readerOptions{font-size:11px}
+ html body #shelf .shelfFoot{align-items:start;flex-direction:column;gap:12px}
+}
+@media(max-width:365px){.isReading .booktop button:not(.shelfReturn) svg{display:none}.isReading .booktop #bookname{display:none}.isReading .readcontrols{gap:2px}}
+@media(prefers-reduced-motion:reduce){.isReading .archiveScene{transition:none;transform:none}}

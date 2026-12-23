@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Send photos · Foldout</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#20201e;font:16px/1.5 system-ui}main{margin:5vh auto;width:min(90%,410px)}header{font-size:24px;font-weight:900;letter-spacing:-1px}b{color:#535e6d}article{padding:24px;border:1px solid #dbd8cf;border-radius:20px;background:white;margin:22px 0}h1{font-size:31px;letter-spacing:-1px;line-height:1.15;margin:0}p,small{color:#65635c}button{width:100%;border:none;background:#22221f;color:white;border-radius:10px;padding:15px;font:inherit;font-weight:650;margin-top:10px}button:disabled{opacity:.48}#send{background:#dce1e7;color:#202124}img{width:100%;max-height:36vh;object-fit:contain}#msg{display:block;font-size:14px;font-weight:600;margin-top:16px}footer{font-size:13px}a{color:inherit}#preview{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:36dvh;overflow:auto;margin:10px 0}#preview img{aspect-ratio:1;object-fit:cover;border-radius:6px}#preview img:only-child{grid-column:1/-1;object-fit:contain}@font-face{font-family:'Google Sans';src:url('google-sans.woff2');font-weight:400 700;font-display:swap}
+body,button,input{font-family:'Google Sans',Arial,sans-serif}body{background:white;color:#202124}
+</style></head>
+<body><main><header><b>✳</b> Foldout</header><article><h1>Send photos</h1><p>Keep Foldout open on your other screen. Check that its pairing code matches before sending.</p>
+<strong id="pin"></strong><div id="preview"></div><input type="file" multiple accept="image/*" hidden id="file">
+<button id="pick" disabled>Choose photos</button><button hidden id="send">Send to Foldout</button>
+<span role="status" id="msg">Connecting…</span></article><footer>Created by Josiah Uy · <a href="./">Open editor</a></footer></main>
+<script src="transfer.js?v=9"></script><script>
+const $=s=>document.getElementById(s),key=location.hash.slice(1),say=t=>$('msg').textContent=t
+let sendBatch,photos=[],ended=false
+function stop(reason){ended=true;$('pick').disabled=$('send').disabled=true;say(reason)}
+if(!/^[0-9a-f]{32}$/.test(key))stop('Open Photos in Foldout and scan a fresh QR code.')
+else pairTransfer({mode:'photos',key,
+ ready(pin,outgoing,send){
+  $('pin').textContent='Pairing code · '+pin;sendBatch=send
+  $('pick').disabled=false;say('Connected. Select up to 30 photos.')
+ },
+ progress(n){say(n===100?'Checking photos…':'Sending '+photos.length+' · '+n+'%')},
+ sent(){stop('Delivered. Choose where to place the photos in Foldout.')},
+ error:stop
+})
+$('pick').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const files=Array.from(e.target.files);e.target.value=''
+ if(!files.length)return
+ if(files.length>30)return say('Choose up to 30 photos at once.')
+ photos=[];$('preview').replaceChildren();$('send').hidden=true;$('pick').disabled=true
+ let size=0
+ for(const f of files){
+  if(ended)return
+  say('Preparing '+(photos.length+1)+' of '+files.length+'…')
+  const url=URL.createObjectURL(f)
+  try{
+   let im=new Image();im.src=url;await im.decode()
+   let c=document.createElement('canvas'),s=Math.min(1,2000/Math.max(im.width,im.height))
+   c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s))
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height)
+   let src=c.toDataURL('image/webp',.91)
+   if(src.startsWith('data:image/png')&&f.type==='image/jpeg')src=c.toDataURL('image/jpeg',.91)
+   if(src.length>8000000)throw Error()
+   size+=src.length
+   if(size>100000000){$('pick').disabled=false;return say('Batch too large. Choose fewer photos.')}
+   photos.push(src)
+   const thumb=new Image();thumb.src=src;thumb.alt='Photo '+photos.length;$('preview').append(thumb)
+   c.width=c.height=1
+  }catch{}finally{URL.revokeObjectURL(url)}
+ }
+ if(ended)return
+ $('pick').disabled=false;$('pick').textContent='Choose again'
+ $('send').hidden=!photos.length;$('send').textContent='Send '+photos.length+(photos.length===1?' photo':' photos')
+ say(photos.length===files.length?'Ready to send':(files.length-photos.length)+' could not be read. Try JPG or PNG.')
+}
+$('send').onclick=()=>{
+ if(ended||!photos.length)return
+ $('pick').disabled=$('send').disabled=true;sendBatch(photos)
+}
+
+</script></body></html>

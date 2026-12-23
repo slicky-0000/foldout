@@ -1,0 +1,299 @@
+/* A calm system font, soft surfaces and clear orange focus states. */
+:root {color-scheme:light}
+html body {
+ --apple-bg:#f6f4f0;
+ --apple-card:#fffefa;
+ --apple-ink:#292723;
+ --apple-muted:#777169;
+ --apple-edge:#29251f13;
+ --a:#c8420d;
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+ background:var(--apple-bg);
+ color:var(--apple-ink);
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+}
+html body #shelf {background:linear-gradient(180deg,#f8f7f4,#f3f0ea 78%,#f7f5f1);color:var(--apple-ink)}
+html body.at-home #shelf:before {opacity:.07}
+html body .shelfHead {
+ background:#faf9f6db;
+ border-color:#29251f10;
+ box-shadow:0 1px 0 #ffffffa3;
+ backdrop-filter:saturate(150%) blur(18px);
+ -webkit-backdrop-filter:saturate(150%) blur(18px);
+}
+html body .shelfLimit {width:min(1300px,90%)}
+html body .shelfLogo {font-family:inherit;letter-spacing:-1.5px}
+html body .homeTabs {gap:24px}
+html body .homeTabs button {
+ font-family:inherit;
+ font-weight:550;
+ letter-spacing:-.015em;
+}
+html body .homeTabs button:after {height:2px;border-radius:2px}
+html body .localHelp {
+ height:37px;
+ padding:0 14px;
+ border-radius:999px;
+ background:#ffffff8c;
+ border-color:#30281e16;
+ box-shadow:0 1px 2px #2620170a,inset 0 1px #ffffffa0;
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
+}
+html body .localHelp:hover {background:#fffefa}
+html body #shelf .shelfCreator {
+ width:43px;
+ height:43px;
+ padding:3px;
+ border-radius:50%;
+ background:linear-gradient(145deg,#fffefa,#f1e8dc);
+ border:1px solid #b9643340;
+ box-shadow:0 1px 2px #30281e0a,0 0 0 2px #ffffff9c;
+ transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+html body #shelf .shelfCreator:hover {
+ transform:scale(1.045);
+ border-color:#c8420d80;
+ box-shadow:0 3px 12px #a8451c24,0 0 0 3px #ffffffbd;
+}
+html body #shelf .shelfCreator img {
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:50% 29%;
+ border:0;
+ border-radius:50%;
+}
+html body.at-home .shelfTitle {padding-top:26px;padding-bottom:17px}
+html body.at-home #shelf .shelfTitle h1 {
+ font-family:inherit;
+ font-size:clamp(34px,4vw,52px);
+ font-weight:650;
+ letter-spacing:-.075em;
+}
+html body.at-home #shelf h1 em {font:inherit;font-style:italic;font-weight:550}
+html body.at-home .shelfActions button {
+ min-height:42px;
+ border-radius:13px;
+ font-family:inherit;
+ font-size:14px;
+ font-weight:590;
+ letter-spacing:-.02em;
+ box-shadow:0 1px 2px #36231612;
+ transition:transform .16s,background .18s,box-shadow .18s;
+}
+html body.at-home .shelfActions button:active {transform:scale(.975)}
+html body.at-home .shelfActions .primary {box-shadow:0 2px 5px #a1421c2b,inset 0 1px #ffffff32}
+html body.at-home #startHead,html body.at-home #filtersHome {border-color:#28231a14}
+html body.at-home #homeGrid .coverSlot,
+html body.at-home .templateCard .starter>div {
+ border:1px solid #2c25180c;
+ border-radius:14px;
+ box-shadow:0 2px 9px #36291b08,inset 0 1px #ffffff7c;
+}
+html body.at-home #homeGrid .coverSlot img,
+html body.at-home .templateCard .printCover {
+ border-radius:2px;
+ box-shadow:0 1px 2px #35281c18,0 6px 18px #35281c18;
+}
+html body.at-home #filtersHome label,html body.at-home #sortHome {
+ border-color:#27221a16;
+ border-radius:12px;
+ background:#ffffffa6;
+ box-shadow:inset 0 1px 1px #25201805,0 1px 2px #25201806;
+}
+html body .archiveShelf {
+ border-color:#9e502b28;
+}
+html body .archiveStage {
+ perspective:1450px;
+}
+html body .archiveTitle {font-family:inherit;font-weight:620;letter-spacing:-.06em}
+html body .archiveArrow {
+ width:40px;height:40px;
+ background:#ffffff80;
+ border-color:#923f2224;
+ box-shadow:0 1px 3px #3020140a,inset 0 1px #ffffffaf;
+}
+html body .archiveArrow:hover {background:#fffefa;box-shadow:0 3px 9px #38241716}
+html body .archiveOpen {
+ border-radius:10px;
+ border-color:#923f2229;
+ background:#ffffff8c;
+}
+
+html body>header {
+ position:relative;
+ z-index:5;
+ background:#faf9f6e8;
+ color:#292723;
+ border-bottom:1px solid #29251f10;
+ box-shadow:0 1px 4px #26201708;
+ backdrop-filter:saturate(155%) blur(18px);
+ -webkit-backdrop-filter:saturate(155%) blur(18px);
+}
+html body>header .logo {font-family:inherit;letter-spacing:-1.8px;font-weight:680}
+html body>header #title {
+ min-width:72px;
+ border-radius:10px;
+ padding-inline:9px;
+ font-family:inherit;
+ font-weight:570;
+ transition:background .16s,box-shadow .16s;
+}
+html body>header #title:hover {background:#f0eee9}
+html body>header #title:focus {background:#fffefa;box-shadow:0 0 0 3px #c8420d16}
+html body>header #creator {
+ border:1px solid #2c261c12;
+ background:#ffffffa3;
+ box-shadow:0 1px 2px #21180e0a;
+ font-family:inherit;
+}
+html body>header #creator:hover {background:#fff4e9;border-color:#c8420d31}
+html body>header #creator img {
+ width:34px;height:34px;
+ object-position:50% 29%;
+ border-color:#ffffff;
+ box-shadow:0 0 0 1px #9f4a2b30;
+}
+html body>header #actions {gap:7px}
+html body>header #actions button {
+ min-height:37px;
+ border-radius:11px;
+ font-family:inherit;
+ font-size:13px;
+ font-weight:580;
+ box-shadow:0 1px 2px #2b1d110c;
+}
+html body>header #actions .primary {background:#c8420d;border-color:#c8420d}
+html body>header #actions .launch {background:#f6e7d8;color:#93401e;border-color:#9c4a2626}
+html body>header #actions .launch:hover {background:#f0d7c1}
+html body>header #actions .outline {background:#fffefa;border-color:#30261b16}
+html body>header #status {color:#746d62}
+html body main {background:#f4f2ee}
+html body #rail {
+ background:linear-gradient(180deg,#f4f2ee,#eeece7);
+ color:#5c574e;
+ border-right:1px solid #26201910;
+ box-shadow:1px 0 #ffffff8c;
+}
+html body #rail button {
+ border-radius:12px;
+ font-family:inherit;
+ font-weight:530;
+ transition:background .16s,color .16s,transform .16s;
+}
+html body #rail button:hover {background:#fffefa;color:#713418}
+html body #rail button.active {
+ color:#a6380e;
+ background:#f7dfcc;
+ box-shadow:inset 0 0 0 1px #be54221c,0 1px 2px #3121150b;
+}
+html body #rail button.active svg {color:#c8420d}
+html body aside {
+ background:#fcfbf8;
+ border-color:#29251f10;
+}
+html body aside button {
+ border-radius:10px;
+ font-family:inherit;
+}
+html body aside button:hover {background:#f5f0e9}
+html body section {background:#f1efeb}
+html body section>nav {
+ background:#f8f7f4e8;
+ border-bottom:1px solid #29251f10;
+ box-shadow:0 1px 3px #25201808;
+ backdrop-filter:blur(14px);
+ -webkit-backdrop-filter:blur(14px);
+}
+html body section>nav button {
+ min-height:34px;
+ border-radius:9px;
+ font-family:inherit;
+ font-weight:540;
+ transition:background .15s,color .15s;
+}
+html body section>nav button:hover {background:#f0ece5}
+html body section>nav button.active,
+html body section>nav button[aria-pressed=true] {
+ background:#f7e3d2;
+ color:#a83b11;
+ box-shadow:inset 0 0 0 1px #a8442418;
+}
+html body #stage {
+ background:radial-gradient(#ac916330 .65px,transparent .8px) center/17px 17px,#efede9;
+}
+html body .bar {
+ border:1px solid #30281c12;
+ border-radius:13px;
+ background:#fffefaeb;
+ box-shadow:0 4px 16px #261d1410,0 1px 3px #261d1408;
+ backdrop-filter:blur(14px);
+ -webkit-backdrop-filter:blur(14px);
+}
+html body .bar button {border-radius:8px}
+html body footer {
+ border-top:1px solid #29251f10;
+ background:#f8f7f4ed;
+ box-shadow:0 -2px 8px #2a241909;
+}
+html body #strip button {border-radius:11px}
+html body #strip button canvas {border-radius:5px}
+html body #strip .chosen canvas {outline-color:#c8420d}
+html body #add {
+ border-radius:12px;
+ color:#a83b11;
+ background:#fffefa;
+ border:1px solid #a844242e;
+ box-shadow:0 1px 3px #3022140b;
+}
+html body #add:hover {background:#fff3e7}
+html body #pair {
+ border-radius:3px;
+ box-shadow:0 1px 2px #20180e14,0 8px 24px -6px #241b1230,0 22px 44px -28px #28180c3c;
+}
+html body button:focus-visible,html body a:focus-visible,
+html body select:focus-visible,html body input:focus-visible,
+html body canvas:focus-visible {outline-color:#c8420d}
+html body dialog {
+ border:1px solid #37271918;
+ border-radius:20px;
+ background:#fcfbf8;
+ color:#292723;
+ box-shadow:0 30px 90px #19120b38,0 2px 8px #25180e10;
+}
+html body dialog::backdrop {background:#19140ed4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+html body dialog>.row:first-child {
+ min-height:48px;
+ margin:-4px 0 10px;
+ border-bottom:1px solid #29251f10;
+}
+html body dialog h2 {font-family:inherit;font-weight:620;letter-spacing:-.04em}
+html body dialog button,html body dialog .btn {
+ border-radius:11px;
+ font-family:inherit;
+ font-weight:540;
+}
+html body dialog button.outline {background:#fffefa;border-color:#30261b16}
+html body .byline {background:#f3eee7;border:1px solid #32271a0a}
+html body .byline img {object-position:50% 29%;box-shadow:0 2px 8px #261b131b;border-color:#fffefa}
+
+@media(max-width:1000px) {
+ html body>header #creator {display:none}
+}
+@media(max-width:620px) {
+ html body.at-home #shelf .shelfCreator {width:37px;height:37px;margin-left:3px}
+ html body.at-home .shelfTitle {padding-top:20px;padding-bottom:13px}
+ html body.at-home #shelf .shelfTitle h1 {font-size:31px}
+ html body.at-home .shelfActions button {min-height:37px;font-size:12px}
+ html body .archiveCaption {gap:10px}
+ html body .archiveArrow {width:35px;height:35px}
+ html body .bar {border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+ html body #shelf .shelfCreator,html body .homeTabs button,html body #rail button,
+ html body .shelfActions button {transition:none}
+}

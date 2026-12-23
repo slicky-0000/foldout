@@ -1,0 +1,74 @@
+#shelf{display:none}
+body.at-home>main,body.at-home>header{display:none!important}
+body.at-home #shelf{display:block;overflow:auto;height:100dvh;flex:none;background:#faf9f6;color:#22211e}
+#shelf [hidden]{display:none!important}
+.shelfHead{background:#fffefa;border-bottom:1px solid #deddd8}
+.shelfLimit{width:min(1160px,92%);margin:auto}
+.shelfHead>div,.shelfTitle,.shelfActions,#filtersHome,#startHead{display:flex;align-items:center;gap:12px}
+.shelfHead>div{height:76px}
+#shelf .shelfLogo{padding:0;font:700 30px Arial;letter-spacing:-2px;gap:6px}
+#shelf .shelfLogo:hover{background:transparent}
+.shelfLogo img{width:35px}
+.localHelp{font-size:13px;font-weight:500;color:#625f55;padding:8px}
+#shelf .shelfCreator{padding:0;overflow:hidden;border-radius:50%;border:1px solid #d9d8cf}
+.shelfCreator img{width:35px;height:35px}
+.shelfBody{padding:42px 0 32px}
+.shelfTitle,#filtersHome{justify-content:space-between}
+#shelf h1,#shelf h2{margin:0;padding:0;font-family:dm-sans,Arial;font-weight:750}
+#shelf h1{font-size:clamp(36px,4vw,54px);letter-spacing:-.06em;display:flex;align-items:center;gap:14px}
+#shelfCount:not(:empty){font-size:15px;letter-spacing:0;padding:5px 10px;border-radius:100px;background:#ecebe5;color:#625f55;font-weight:600}
+.shelfActions button{padding:12px 18px;border-radius:10px;font-size:15px}
+#shelf .primary{background:#ed491e;color:white}
+#shelf .primary:hover{background:#cd3913}
+#filtersHome{margin:24px 0 18px}
+#filtersHome label{display:flex;flex-direction:row;gap:8px;align-items:center;color:#635f54;background:white;border:1px solid #dfded7;border-radius:9px;padding:0 12px;margin:0;width:min(300px,60%)}
+#homeSearch{margin:0;flex:1;min-width:0;width:100%;font-weight:400;background:none;border:0;padding:10px 0}
+#sortHome{font-size:13px;width:auto;font-weight:500}
+#homeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(242px,100%),1fr));gap:30px 22px;margin:20px 0 46px}
+.zineCard{position:relative;min-width:0}
+.resumeZine,.starter{width:100%;text-align:left;display:block;padding:0;border:0;min-width:0}
+.resumeZine:hover,.starter:hover{background:none}
+.coverSlot,.starter>div{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#eae9e2;border-radius:12px;aspect-ratio:1.23}
+.coverSlot{background-image:radial-gradient(#13131212 .7px,transparent .8px);background-size:12px 12px}
+.coverSlot img,.starter canvas{display:block;max-width:81%;max-height:79%;width:auto;height:auto;box-shadow:1px 1px #ddd,2px 2px #fff,3px 3px #c5c4be,2px 7px 12px #23231e29;transition:transform .2s}
+.resumeZine:hover img,.starter:hover canvas{transform:translateY(-3px) rotate(-2deg)}
+.coverSlot span{opacity:0;position:absolute;bottom:12px;background:#23221ff2;color:white;border-radius:7px;padding:8px 11px;display:flex;gap:7px;align-items:center;font-size:12px}
+.resumeZine:is(:focus-visible,:hover) span{opacity:1}
+.resumeZine strong,.starter strong,.resumeZine small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resumeZine strong{margin:14px 35px 4px 1px;font-size:18px;letter-spacing:-.03em}
+.resumeZine small{color:#77736b;font-size:13px;font-weight:400}
+.moreZine{position:absolute;right:0;bottom:17px;border-radius:8px;width:32px;height:32px}
+.moreZine svg{width:21px;height:21px}
+#shelf .emptyShelf{grid-column:1/-1;padding:36px 12px;border:1.5px dashed #c9c6ba;background:#f2f1eb;min-height:145px;font-size:17px;white-space:normal}
+#shelf .emptyShelf:hover{background:#fff1e9;border-color:var(--a)}
+#shelf .emptyShelf svg{border-radius:50%;background:var(--a);color:white;width:28px;height:28px;padding:5px;margin-right:5px}
+#startHead{border-top:1px solid #dedbd1;padding-top:28px;margin-bottom:18px;justify-content:space-between}
+#shelf h2{font-size:24px;letter-spacing:-.045em}
+#startHead span,.shelfFoot{font-size:13px;color:#716d64}
+#starts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.starter>div{aspect-ratio:.93;background:#e5e5db}
+.starter:nth-child(2)>div{background:#f0dfcf}
+.starter:nth-child(3)>div{background:#dce0ee}
+.starter:nth-child(4)>div{background:#e2e2e1}
+.starter:nth-child(5)>div{background:#ebd7d4}
+.starter:nth-child(6)>div{background:#dde9eb}
+.starter strong{font-size:14px;margin-top:10px}
+.shelfFoot{margin:42px 0 0;padding-top:20px;border-top:1px solid var(--line);line-height:1.6}
+.zineName{overflow-wrap:anywhere}
+button.danger,#libraryNotice{color:#a93213;background:#ffeee7}
+#libraryNotice{padding:14px;border-radius:8px;margin-bottom:14px}
+body>header .logo{cursor:pointer}
+body>header .logo:after{content:'My zines';font:600 12px dm-sans,Arial;letter-spacing:0;color:#504e46;padding:6px 9px;background:#f2f1ed;border-radius:6px;margin-left:6px}
+@media(max-width:1180px){body>header .logo:after{display:none}}
+@media(max-width:850px){#starts{grid-template-columns:repeat(3,minmax(0,1fr))}.shelfBody{padding-top:28px}.shelfTitle{flex-wrap:wrap}.shelfHead>div{height:65px}.shelfActions button{font-size:14px;padding:10px 14px}}
+@media(max-width:600px){
+.shelfLimit{width:90%}.shelfHead>div{gap:6px}#shelf .shelfLogo{font-size:24px}.shelfLogo img{width:28px}.shelfCreator img{width:28px;height:28px}.localHelp{font-size:12px;padding:3px;white-space:normal;text-align:left}.localHelp svg{display:none}
+.shelfActions{width:100%;gap:8px}.shelfActions button{flex:1;padding:11px 4px}
+#homeGrid,#starts{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 12px}
+#filtersHome{gap:8px;margin-top:20px}
+#filtersHome label{flex:1;min-width:0;padding:0 8px}
+#sortHome{padding:10px 5px}
+.coverSlot{aspect-ratio:.94}.resumeZine strong{font-size:15px;margin:10px 24px 2px 0}.resumeZine small{font-size:11px}.moreZine{right:-4px;bottom:10px;width:29px}
+#shelf h2{font-size:21px}#startHead span{display:none}.shelfFoot{margin-top:25px}
+}
+

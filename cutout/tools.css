@@ -1,0 +1,12 @@
+#cutbox #detector{width:100%;padding:10px;font-size:14px}
+#cutStatus,#localNote{display:block;font-size:13px;line-height:1.45;margin:10px 1px;color:#565550}
+#cutStatus.running:before{content:"";display:inline-block;margin-right:7px;width:10px;height:10px;border-radius:50%;border:2px solid #dedbd4;border-top-color:#ee532a;animation:cutSpin .75s linear infinite}
+@keyframes cutSpin{to{transform:rotate(360deg)}}
+#refine[hidden]{display:none}
+.edgeEnds{display:flex;justify-content:space-between;color:#64645e;font-size:12px}
+#touchups{border-block:1px solid #dedbd4;padding:12px 0;margin:12px 0;cursor:pointer}
+#touchups summary{font-weight:650}
+#touchups .netTabs{margin-top:10px}
+#refine{padding:1px 12px;background:#f3f2ed;border-radius:9px}
+#cutbox button:disabled{opacity:.5}
+#cutbox input{accent-color:#ff592c}

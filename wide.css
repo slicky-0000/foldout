@@ -1,0 +1,20 @@
+#span12 select{padding:8px;width:100%;border-radius:8px}
+#span12 .row{gap:6px;margin:8px 0;flex-wrap:wrap}
+#span12 .row button{padding:7px 10px;font-size:13px;flex:1;justify-content:center}
+#pan12{position:relative;margin:12px auto;width:min(100%,78dvh);overflow:hidden;box-shadow:0 4px 14px #0002}
+#pan12 canvas{display:block;width:100%;height:auto;cursor:grab;touch-action:none}
+#pan12 canvas:active{cursor:grabbing}
+#pan12 i{position:absolute;inset:0 50% 0 auto;border-right:1px dashed #fff;filter:drop-shadow(1px 0 1px #222);pointer-events:none}
+#settings12{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+#settings12 label{font-size:13px;min-width:0;margin:6px 0}
+#settings12 input{width:100%;padding:0;accent-color:#ff582b}
+#settings12 input:disabled{opacity:.45}
+#span12 small{display:block;margin:8px 0;color:#585753;line-height:1.45}
+#spreadLibrary{overflow:auto;max-height:57dvh}
+#spreadLibrary .mine10{grid-template-columns:repeat(3,minmax(0,1fr))}
+#results .wide12{grid-column:span 2}
+#chips{gap:4px}
+#chips button{font-size:12px}
+#pair canvas{display:block}
+@media(max-width:620px){#span12 .row button{font-size:12px;padding:7px 4px}#span12 .row svg{display:none}}
+

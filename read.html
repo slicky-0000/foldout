@@ -1,0 +1,162 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Flipbook</title>
+<style>
+@font-face{font-family:'Google Sans';src:url('google-sans.woff2');font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font:500 15px 'Google Sans',Arial,sans-serif;color:#202435;background:#edf0f6;--glass:#ffffffc9;--edge:#ffffffb0;--on:white;--accent:#3645b8}
+body.dark{color:#fff;background:#1a2030;--glass:#222739e6;--edge:#ffffff26;--on:#454c68;--accent:#5264dd}
+main{height:100dvh;min-height:260px;position:relative;display:grid;place-items:center}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer,div,button,a{display:flex;align-items:center}
+header,footer{position:absolute;gap:6px;border:1px solid var(--edge);background:var(--glass);box-shadow:0 6px 24px #151d4112,0 1px 3px #151d4109;border-radius:40px;padding:5px;backdrop-filter:blur(20px)}
+header{top:max(14px,env(safe-area-inset-top));width:min(620px,96%);padding-left:16px}
+strong{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:17px;letter-spacing:-.5px}
+button,a{font:inherit;cursor:pointer;border:none;border-radius:32px;color:inherit;background:none;justify-content:center;padding:0 13px;height:40px;text-decoration:none}
+button:hover,button[aria-pressed=true]{background:var(--on);box-shadow:0 2px 6px #151d411c}
+button[aria-pressed=true]{font-weight:700;color:#4655c6}.dark button[aria-pressed=true]{color:white}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round}
+header>button{padding:0;width:38px}
+footer{bottom:max(18px,env(safe-area-inset-bottom));font-size:14px}
+a{background:var(--accent);color:white;padding:0 21px;min-width:155px;white-space:nowrap}
+a[aria-disabled]{cursor:progress}
+output{position:absolute;clip-path:inset(100%);pointer-events:none}
+@media(max-width:430px){button{padding:0 10px}header>button{width:32px}header{gap:3px}a{padding:0 12px;min-width:140px}}
+@media(max-height:510px){header{top:4px;width:fit-content;max-width:98%}footer{bottom:4px}button,a{height:30px}}
+</style>
+<script src="book-scene.js?v=32"></script><script src="save-film.js?v=32"></script></head><body>
+<main>Opening flipbook…</main>
+<template>
+<canvas tabindex="0" aria-label="Flipbook. Swipe or tap either side, or use the arrow keys."></canvas>
+<header><img src="mark.svg" width="24" alt="Foldout"><strong></strong>
+<div><button id="spread">3D</button><button id="single">Single</button></div>
+<button id="play" aria-label="Play 3D preview"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path/></svg></button>
+<button id="theme" aria-label="Dark mode"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3a9 9 0 1 0 10.8 11Z"/></svg></button>
+<button id="full" aria-label="Toggle full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></header>
+<footer></footer><output aria-live="polite"></output>
+</template>
+<script>
+async function openEdition(){
+ const [id,secret]=location.hash.slice(1).split('.')
+ if(!/^[\w-]{5,30}$/.test(id)||!/^[\w-]{43}$/.test(secret))throw Error()
+ const res=await fetch('https://pastefy.app/api/v2/paste/'+id,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+ if(!res.ok)throw Error()
+ const entry=await res.json(),{expire_at,content}=entry.paste||entry
+ const end=Date.parse(expire_at.slice(0,19).replace(' ','T')+'Z')
+ if(!(end>Date.now()))throw Error()
+ const key=await crypto.subtle.importKey('jwk',{kty:'oct',k:secret},{name:'AES-GCM'},false,['decrypt'])
+ const packed=atob(content),bytes=new Uint8Array(packed.length)
+ for(let j=0;j<packed.length;j++)bytes[j]=packed.charCodeAt(j)
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))
+ const data=JSON.parse(new TextDecoder().decode(plain))
+ if(!Array.isArray(data.pages)||!data.pages.length||data.pages.length>64||!data.pages.every(p=>/^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(p)))throw Error()
+ setTimeout(()=>location.reload(),end-Date.now())
+ window.addEventListener('pageshow',()=>{if(Date.now()>=end)location.reload()})
+ return {name:String(data.name),pages:data.pages,landscape:!!data.landscape}
+}
+
+
+openEdition().then(doc=>{
+ const $=s=>document.querySelector(s),main=$('main')
+ main.replaceChildren($('template').content.cloneNode(true))
+ document.title=$('strong').textContent=doc.name
+ const canvas=$('canvas'),images=new Map(),count=doc.pages.length
+ const draw=createBookScene(canvas,doc,n=>images.get(n))
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const play=$('#play'),end=Math.max(0,count-1-count%2)
+ let i=0,j=0,t=0,single=false,dark=false,drag,anim,playing=false,timer,pending
+ function invalidate(){if(!pending)pending=requestAnimationFrame(frame)}
+ function playback(on){
+  clearTimeout(timer)
+  playing=on&&i<end
+  play.disabled=!end
+  play.title=playing?'Pause preview':i===end?'Replay 3D preview':'Play 3D preview'
+  play.setAttribute('aria-label',play.title)
+  play.querySelector('path').setAttribute('d',playing?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3v18l15-9z')
+  if(!playing||anim)return
+  function advance(){
+   // Start the turn only after both faces and the next spread are available.
+   for(let k=i;k<Math.min(count,adjacent(1)+2);k++){
+    if(!images.get(k)?.complete){timer=setTimeout(advance,80);return}
+   }
+   go(adjacent(1))
+  }
+  timer=setTimeout(advance,1400)
+ }
+ function adjacent(d){return Math.max(0,Math.min(single?count-1:count-1-(count%2),i+(single||(!i&&d>0)||(i===1&&d<0)?d:d*2)))}
+ function update(n){
+  i=j=n;t=0;anim=drag=null;invalidate()
+  $('#single').setAttribute('aria-pressed',single);$('#spread').setAttribute('aria-pressed',!single)
+  $('output').textContent='Page '+(i+1)+' of '+count
+  for(const k of images.keys())if(k<i-2||k>i+3)images.delete(k)
+  for(let k=Math.max(0,i-2);k<Math.min(count,i+4);k++)if(!images.has(k)){
+   const im=new Image();im.onload=invalidate;im.src=doc.pages[k];images.set(k,im)
+  }
+  playback(playing)
+ }
+ function go(n,finish=1){
+  if(anim)return
+  if(single||i===n)return update(finish?n:i)
+  j=n;anim={from:t,finish,elapsed:0,ms:Math.max(145,800*Math.abs(finish-t))};invalidate()
+ }
+ function frame(now){
+  pending=null
+  if(anim){
+   // Slow devices and background tabs should not skip a whole turn in one frame.
+   anim.elapsed+=Math.min(50,now-(anim.last??now))
+   anim.last=now
+   const q=Math.min(1,anim.elapsed/anim.ms)
+   t=anim.from+(anim.finish-anim.from)*q*q*(3-2*q)
+   if(q>=1)update(anim.finish?j:i)
+   else invalidate()
+  }
+  draw(i,j,t,0,single,dark,0)
+ }
+ canvas.onpointerdown=e=>{
+  if(drag||e.button!==0)return
+  playback(false)
+  if(anim)return
+  canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,id:e.pointerId}
+ }
+ canvas.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.id||single)return
+  const x=drag.x-e.clientX
+  j=adjacent(Math.sign(x));t=j===i?0:Math.min(.99,Math.abs(x)/(canvas.clientWidth*.61))
+  invalidate()
+ }
+ canvas.onpointerup=e=>{
+  if(e.pointerId!==drag?.id)return
+  const x=drag.x-e.clientX;drag=null
+  if(Math.abs(x)<10){t=0;go(adjacent(!i?1:adjacent(1)===i||e.clientX<canvas.clientWidth/2?-1:1))}
+  else go(adjacent(Math.sign(x)),Math.abs(x)>26?1:0)
+ }
+ canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(e.pointerId===drag?.id){drag=null;go(j,0)}}
+ document.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+  e.preventDefault();playback(false)
+  if(drag||anim)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight')go(adjacent(e.key==='ArrowLeft'?-1:1))
+  if(e.key==='Home')update(0)
+  if(e.key==='End')update(single?count-1:end)
+ }
+ play.onclick=()=>{
+  if(playing)return playback(false)
+  if(single||i===end){single=false;update(0)}
+  playback(true)
+ }
+ $('#single').onclick=()=>{playing=false;single=true;update(i)}
+ $('#spread').onclick=()=>{single=false;playing=true;update(0)}
+ $('#theme').onclick=e=>{dark=document.body.classList.toggle('dark');e.currentTarget.setAttribute('aria-pressed',dark);invalidate()}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)playback(false)})
+ reduce.onchange=()=>{if(reduce.matches)playback(false)}
+ if(!document.fullscreenEnabled)$('#full').remove()
+ else $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():main.requestFullscreen()
+ attachDownload($('footer'),doc)
+ $('#saveFilm').addEventListener('click',()=>playback(false))
+ new ResizeObserver(()=>{
+  const scale=Math.min(devicePixelRatio,2,2000/Math.max(canvas.clientWidth,canvas.clientHeight))
+  canvas.width=Math.round(canvas.clientWidth*scale);canvas.height=Math.round(canvas.clientHeight*scale)
+  invalidate()
+ }).observe(canvas)
+ playing=!reduce.matches;update(0)
+}).catch(()=>document.querySelector('main').textContent='This flipbook has expired or could not be loaded. Check your connection and try again.')
+</script></body></html>

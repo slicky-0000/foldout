@@ -1,0 +1,81 @@
+@import url("apple-ui.css?v=19");
+
+/* Shared UI colors and typography. Artwork keeps its original colors and fonts. */
+body {
+ --a:#c8420d;
+ --orange:#c8420d;
+ --orange-bright:#f05a24;
+ --orange-ink:#a83b11;
+ --orange-line:#a844243d;
+ --orange-paper:#f1e8dc;
+ --line:#dfd3c4;
+ font-family:dm-sans,Arial,sans-serif;
+ color:#34271f;
+}
+button,input,select,textarea,.btn {font-family:inherit}
+body h1,body h2,body h3,body .logo,body .shelfLogo,
+body #shelf h1,body #shelf h2,body .archiveTitle {
+ font-family:dm-sans,Arial,sans-serif;
+}
+body.at-home #shelf {--archive-ink:var(--orange-ink);--archive-paper:var(--orange-paper)}
+body.at-home .shelfHead {background:#f1e8dced;border-color:var(--orange-line)}
+body.at-home .archiveShelf {background:linear-gradient(180deg,#f1e6d7,#ebdbc7 77%,#f1e2d0)}
+body.at-home #shelf h1 em {font-family:inherit;font-style:italic;font-weight:500}
+body.at-home #shelf .shelfLogo {color:var(--orange-ink)}
+body.at-home .homeTabs button[aria-pressed=true],
+body.at-home .homeTabs button:hover {color:var(--orange-ink)}
+body .primary,body #shelf .primary {background:var(--orange);border-color:var(--orange);color:white}
+body .primary:hover,body #shelf .primary:hover {background:var(--orange-ink);border-color:var(--orange-ink)}
+body.at-home #shelf .shelfActions .primary {background:var(--orange);border-color:var(--orange)}
+body #actions .launch {background:#fbe4d0;color:var(--orange-ink);border-color:var(--orange-line)}
+body #actions .launch:hover {background:#f5cdaa}
+body button:focus-visible,body a:focus-visible,body select:focus-visible,
+body input:focus-visible,body canvas:focus-visible {outline:2px solid var(--orange);outline-offset:3px}
+body button.active,body #chips button.active,
+body .toolTabs [aria-pressed=true],body #templateFilter [aria-pressed=true] {
+ color:white;background:var(--orange);border-color:var(--orange);
+}
+body #rail {background:#36241b;color:#f9e9d7}
+body #rail button.active {background:#65331e;color:#fff6e9}
+body #rail button.active svg {color:#ffad79}
+body #strip .chosen canvas,body #demoStrip [aria-pressed=true] {outline-color:var(--orange);border-color:var(--orange)}
+body .archiveArrow,body .archiveOpen {transition:background .2s,color .2s,transform .2s}
+body .archiveArrow:hover,body .archiveOpen:hover {background:#ae42191a}
+body .archiveBook:focus-visible {outline-color:var(--orange)}
+body .archiveBook.selected .bookFront {box-shadow:inset 3px 0 4px #18130f55,inset -1px 0 #fff6}
+body .archiveStage {cursor:grab}
+body .archiveStage.isDragging,body .archiveStage.isDragging .archiveBook {cursor:grabbing}
+body .archiveStage.isDragging .archiveBook,body .archiveStage.isDragging .archiveScene {transition:none}
+
+/* The reader and template preview respond to a lifted page and a drag. */
+body:has(#desk) .booktop .active {background:var(--orange);color:white;border-color:var(--orange)}
+body #desk {background:radial-gradient(ellipse at 50% 28%,#fff6e8,#dcc3a7);border-color:#c69d77}
+body #book {cursor:default;touch-action:none}
+body #book.pageTarget {cursor:grab}
+body #book.draggingPage {cursor:grabbing}
+body #seek,body #autoflip,body #timeline {accent-color:var(--orange)}
+.readerOptions {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.readerOptions .hint {margin:0;text-align:right;color:#715441}
+#autoflip {flex:none;color:var(--orange-ink);border-color:var(--orange-line);background:#fff6e9}
+#autoflip:hover {color:var(--orange-ink);background:#f8d8ba}
+#autoflip[aria-pressed=true] {color:white;background:var(--orange);border-color:var(--orange)}
+.demoStage {background:radial-gradient(ellipse at 50% 25%,#fff7eb,#e3d0b8);overflow:hidden;isolation:isolate}
+.demoStage button {z-index:2;color:var(--orange-ink);border-color:var(--orange-line)}
+#templateLeaf {
+ position:relative;aspect-ratio:5/7;transform-style:preserve-3d;
+ cursor:grab;touch-action:pan-y;
+}
+#templateLeaf.isWide {aspect-ratio:7/5}
+#templateLeaf.draggingLeaf {cursor:grabbing}
+#templateLeaf > .printCover,#templateLeaf .templateTurnSheet .printCover {width:100%;height:100%}
+.templateTurnSheet {position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;pointer-events:none}
+.templateTurnSheet .printCover {position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.templateTurnSheet .turnBack {transform:rotateY(180deg)}
+@media(max-width:620px) {
+ .readerOptions {align-items:flex-start;gap:8px}
+ .readerOptions .hint {font-size:11px}
+ #autoflip {padding:7px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+ body .archiveArrow,body .archiveOpen {transition:none}
+}
